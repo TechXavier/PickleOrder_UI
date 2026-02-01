@@ -1,0 +1,236 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+  Pickle Ordering Platform Design System
+  Theme: Warm, appetizing, traditional meets modern
+  Inspired by: Earthy pickle greens, spice market oranges, golden mustard accents
+*/
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core brand colors - warm, appetizing palette */
+    --background: 35 30% 97%;
+    --foreground: 25 25% 15%;
+
+    --card: 35 40% 99%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 35 40% 99%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary - Deep pickle green */
+    --primary: 142 45% 28%;
+    --primary-foreground: 35 40% 98%;
+
+    /* Secondary - Warm terracotta/spice */
+    --secondary: 18 75% 55%;
+    --secondary-foreground: 35 40% 98%;
+
+    /* Muted - Soft cream */
+    --muted: 35 30% 92%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Accent - Golden mustard */
+    --accent: 42 90% 55%;
+    --accent-foreground: 25 25% 15%;
+
+    /* Destructive */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 25% 88%;
+    --input: 35 25% 88%;
+    --ring: 142 45% 28%;
+
+    --radius: 0.75rem;
+
+    /* Extended palette for UI elements */
+    --success: 142 60% 40%;
+    --warning: 42 90% 55%;
+    --info: 200 80% 50%;
+
+    /* Spice level indicators */
+    --spice-1: 120 40% 50%;
+    --spice-2: 80 50% 50%;
+    --spice-3: 45 80% 50%;
+    --spice-4: 25 85% 50%;
+    --spice-5: 0 85% 50%;
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(142 45% 28%) 0%, hsl(142 50% 22%) 100%);
+    --gradient-warm: linear-gradient(135deg, hsl(18 75% 55%) 0%, hsl(42 90% 55%) 100%);
+    --gradient-cream: linear-gradient(180deg, hsl(35 30% 97%) 0%, hsl(35 40% 94%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(35 40% 99%) 0%, hsl(35 35% 96%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 hsl(25 25% 15% / 0.05);
+    --shadow-md: 0 4px 6px -1px hsl(25 25% 15% / 0.1), 0 2px 4px -2px hsl(25 25% 15% / 0.1);
+    --shadow-lg: 0 10px 15px -3px hsl(25 25% 15% / 0.1), 0 4px 6px -4px hsl(25 25% 15% / 0.1);
+    --shadow-xl: 0 20px 25px -5px hsl(25 25% 15% / 0.1), 0 8px 10px -6px hsl(25 25% 15% / 0.1);
+    --shadow-warm: 0 10px 30px -10px hsl(18 75% 55% / 0.3);
+    --shadow-green: 0 10px 30px -10px hsl(142 45% 28% / 0.3);
+
+    /* Sidebar */
+    --sidebar-background: 35 30% 97%;
+    --sidebar-foreground: 25 25% 15%;
+    --sidebar-primary: 142 45% 28%;
+    --sidebar-primary-foreground: 35 40% 98%;
+    --sidebar-accent: 35 30% 92%;
+    --sidebar-accent-foreground: 25 25% 15%;
+    --sidebar-border: 35 25% 88%;
+    --sidebar-ring: 142 45% 28%;
+  }
+
+  .dark {
+    --background: 25 25% 8%;
+    --foreground: 35 30% 95%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 35 30% 95%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 35 30% 95%;
+
+    --primary: 142 50% 45%;
+    --primary-foreground: 25 25% 8%;
+
+    --secondary: 18 70% 50%;
+    --secondary-foreground: 35 40% 98%;
+
+    --muted: 25 20% 18%;
+    --muted-foreground: 35 20% 65%;
+
+    --accent: 42 85% 50%;
+    --accent-foreground: 25 25% 8%;
+
+    --destructive: 0 62% 45%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 25 20% 22%;
+    --input: 25 20% 22%;
+    --ring: 142 50% 45%;
+
+    --sidebar-background: 25 25% 10%;
+    --sidebar-foreground: 35 30% 95%;
+    --sidebar-primary: 142 50% 45%;
+    --sidebar-primary-foreground: 25 25% 8%;
+    --sidebar-accent: 25 20% 18%;
+    --sidebar-accent-foreground: 35 30% 95%;
+    --sidebar-border: 25 20% 22%;
+    --sidebar-ring: 142 50% 45%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer components {
+  /* Hero section styles */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .warm-gradient {
+    background: var(--gradient-warm);
+  }
+
+  .cream-gradient {
+    background: var(--gradient-cream);
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    @apply transition-all duration-300 ease-out;
+    box-shadow: var(--shadow-md);
+  }
+
+  .card-hover:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-xl);
+  }
+
+  /* Spice level indicators */
+  .spice-1 { background-color: hsl(var(--spice-1)); }
+  .spice-2 { background-color: hsl(var(--spice-2)); }
+  .spice-3 { background-color: hsl(var(--spice-3)); }
+  .spice-4 { background-color: hsl(var(--spice-4)); }
+  .spice-5 { background-color: hsl(var(--spice-5)); }
+
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-warm);
+  }
+
+  /* Glass effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/80 border border-white/20;
+  }
+
+  /* Pattern overlay */
+  .pattern-overlay {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+@layer utilities {
+  /* Animation utilities */
+  .animate-fade-in {
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    animation: slideUp 0.5s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.3s ease-out forwards;
+  }
+
+  .animate-bounce-soft {
+    animation: bounceSoft 2s infinite;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes bounceSoft {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+
+  /* Staggered animation delays */
+  .delay-100 { animation-delay: 100ms; }
+  .delay-200 { animation-delay: 200ms; }
+  .delay-300 { animation-delay: 300ms; }
+  .delay-400 { animation-delay: 400ms; }
+  .delay-500 { animation-delay: 500ms; }
+}
